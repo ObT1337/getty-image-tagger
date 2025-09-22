@@ -1,0 +1,278 @@
+/* Getty-spezifische Styles */
+
+/* Mode Badge */
+.analysis-mode {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.mode-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.getty-mode {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #333;
+    border: 2px solid #ffd700;
+    animation: goldGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+    0% { box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3); }
+    100% { box-shadow: 0 4px 16px rgba(255, 215, 0, 0.6); }
+}
+
+.simple-mode {
+    background: linear-gradient(135deg, #6c757d, #adb5bd);
+    color: white;
+}
+
+/* Caption Section */
+.caption-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #4a90e2;
+}
+
+.caption {
+    margin: 0;
+    font-style: italic;
+    color: #495057;
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+/* Enhanced Tags */
+.tag {
+    position: relative;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+.tag.high-confidence {
+    background: linear-gradient(135deg, #28a745, #20c997) !important;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3) !important;
+}
+
+.tag.high-confidence::before {
+    content: "⭐";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 12px;
+    background: #ffd700;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tag.medium-confidence {
+    background: linear-gradient(135deg, #ffc107, #fd7e14) !important;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3) !important;
+    color: #212529 !important;
+}
+
+.confidence {
+    font-size: 11px;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 4px;
+    font-weight: 600;
+}
+
+/* Context Section */
+.context-section, .raw-tags-section {
+    margin-top: 25px;
+    padding: 15px;
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.context-section h3, .raw-tags-section h3 {
+    color: #495057;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.context-tags, .raw-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.context-tag {
+    background: linear-gradient(135deg, #6f42c1, #8e44ad);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(111, 66, 193, 0.3);
+}
+
+.raw-tag {
+    background: #e9ecef;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+}
+
+.raw-tag:hover {
+    background: #dee2e6;
+    transform: scale(1.05);
+}
+
+/* Copy Area Enhancement */
+.copy-area {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(145deg, #f8f9fa, #ffffff);
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.copy-area label {
+    display: block;
+    margin-bottom: 8px;
+    color: #495057;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.copy-area label::before {
+    content: "📋";
+    font-size: 16px;
+}
+
+.copy-area textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    background: #ffffff;
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.copy-area textarea:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    background: #f8f9ff;
+}
+
+.copy-area textarea:hover {
+    border-color: #adb5bd;
+}
+
+/* Actions Enhancement */
+.actions {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+#copy-csv-btn {
+    background: linear-gradient(135deg, #17a2b8, #138496) !important;
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3) !important;
+}
+
+#copy-csv-btn:hover {
+    box-shadow: 0 6px 16px rgba(23, 162, 184, 0.4) !important;
+}
+
+/* Responsive Design für Getty Features */
+@media (max-width: 768px) {
+    .analysis-mode {
+        margin-bottom: 15px;
+    }
+    
+    .mode-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    
+    .caption-section {
+        padding: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .context-section, .raw-tags-section {
+        padding: 12px;
+        margin-top: 20px;
+    }
+    
+    .copy-area {
+        padding: 15px;
+        margin-top: 20px;
+    }
+    
+    .actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .action-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+}
+
+/* Getty Logo Animation */
+.getty-mode i {
+    animation: crownSpin 3s ease-in-out infinite;
+}
+
+@keyframes crownSpin {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(15deg); }
+}
+
+/* Tag Click Animation */
+.tag:active {
+    transform: scale(0.95);
+}
+
+/* Success Animation für Tags */
+@keyframes tagSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.tag.clicked {
+    animation: tagSuccess 0.3s ease;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Tagger - Bilder automatisch taggen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-camera"></i> Image Tagger</h1>
+            <p>Lade ein Bild hoch und lass es automatisch analysieren!</p>
+        </header>
+
+        <div class="upload-section">
+            <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+                <div class="file-input-container">
+                    <input type="file" id="file" name="file" accept="image/*" required>
+                    <label for="file" class="file-input-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Bild auswählen oder hierhin ziehen</span>
+                        <span class="file-name"></span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="upload-btn" disabled>
+                    <i class="fas fa-tags"></i>
+                    Analysieren
+                </button>
+            </form>
+
+            <div class="preview-container" id="preview" style="display: none;">
+                <img id="preview-image" src="" alt="Vorschau">
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <i class="fas fa-robot"></i>
+                <h3>KI-basierte Analyse</h3>
+                <p>Nutzt modernste Computer Vision Technologie</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-lightning-bolt"></i>
+                <h3>Schnelle Verarbeitung</h3>
+                <p>Erhalte Tags in wenigen Sekunden</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-copy"></i>
+                <h3>Easy Copy</h3>
+                <p>Kopiere alle Tags mit einem Klick</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>

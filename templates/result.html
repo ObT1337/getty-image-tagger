@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Ergebnis - Image Tagger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/getty-styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-camera"></i> Image Tagger</h1>
+            <p>Analyse abgeschlossen!</p>
+        </header>
+
+        <div class="result-section">
+            <div class="image-container">
+                <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Analysiertes Bild" class="analyzed-image">
+            </div>
+
+            <div class="tags-section">
+                {% if analysis_result.caption %}
+                <div class="caption-section">
+                    <h3><i class="fas fa-image"></i> Bildbeschreibung</h3>
+                    <p class="caption">{{ analysis_result.caption }}</p>
+                </div>
+                {% endif %}
+
+                <div class="analysis-mode">
+                    {% if analysis_result.mode == 'getty' %}
+                    <span class="mode-badge getty-mode">
+                        <i class="fas fa-crown"></i> Getty-konforme Tags
+                    </span>
+                    {% else %}
+                    <span class="mode-badge simple-mode">
+                        <i class="fas fa-tag"></i> Basis-Tags
+                    </span>
+                    {% endif %}
+                </div>
+
+                <h2><i class="fas fa-tags"></i> Erkannte Tags</h2>
+                <div class="tags-container">
+                    {% for tag in analysis_result.tags %}
+                    <span class="tag{% if analysis_result.confidence_scores and analysis_result.confidence_scores[tag] > 0.8 %} high-confidence{% elif analysis_result.confidence_scores and analysis_result.confidence_scores[tag] > 0.6 %} medium-confidence{% endif %}" data-tag="{{ tag }}"{% if analysis_result.confidence_scores %} data-confidence="{{ '%.0f' | format(analysis_result.confidence_scores[tag] * 100) }}"{% endif %}>
+                        <i class="fas fa-hashtag"></i>{{ tag }}
+                        {% if analysis_result.confidence_scores %}
+                        <span class="confidence">{{ '%.0f' | format(analysis_result.confidence_scores[tag] * 100) }}%</span>
+                        {% endif %}
+                    </span>
+                    {% endfor %}
+                </div>
+
+                {% if analysis_result.context %}
+                <div class="context-section">
+                    <h3><i class="fas fa-info-circle"></i> Bildkontext</h3>
+                    <div class="context-tags">
+                        {% for key, value in analysis_result.context.items() %}
+                        {% if value %}
+                        <span class="context-tag">{{ key.replace('_', ' ').title() }}</span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if analysis_result.raw_tags %}
+                <div class="raw-tags-section">
+                    <h3><i class="fas fa-cog"></i> Original-Tags</h3>
+                    <div class="raw-tags">
+                        {% for tag in analysis_result.raw_tags %}
+                        <span class="raw-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="actions">
+                    <button id="copy-all-btn" class="action-btn copy-btn">
+                        <i class="fas fa-copy"></i>
+                        Getty-Tags kopieren
+                    </button>
+                    <button id="copy-csv-btn" class="action-btn copy-btn">
+                        <i class="fas fa-file-csv"></i>
+                        Als CSV kopieren
+                    </button>
+                    <a href="{{ url_for('index') }}" class="action-btn new-image-btn">
+                        <i class="fas fa-plus"></i>
+                        Neues Bild
+                    </a>
+                </div>
+
+                <div class="copy-area">
+                    <label for="tags-text">Getty-Tags als Text:</label>
+                    <textarea id="tags-text" readonly>{{ analysis_result.tags | join(', ') }}</textarea>
+                    
+                    <label for="tags-csv">Als CSV (für Getty Upload):</label>
+                    <textarea id="tags-csv" readonly>"{{ analysis_result.tags | join('", "') }}"</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <i class="fas fa-check"></i>
+            <span>Tags in Zwischenablage kopiert!</span>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Analysiere Bild...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/result.js') }}"></script>
+</body>
+</html>
